@@ -4,13 +4,13 @@
 %global debug_package %{nil}
 
 %global kmod_name rtw88
-%global commit a56bcd26e770257612a0803249cbd4095fc6feca
-%global commitdate 20260521
+%global commit f1dd7c3a5b87478ab23c3dbb1f8f0d6b82f3f71c
+%global commitdate 20261216
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           %{kmod_name}-kmod
 Version:        0.%{commitdate}git%{shortcommit}
-Release:        3%{?dist}
+Release:        1%{?dist}
 Summary:        Backported Realtek rtw88 PCIe, SDIO and USB Wi-Fi kernel modules
 
 License:        GPL-2.0-only
@@ -19,22 +19,6 @@ Source0:        %{url}/archive/%{commit}/rtw88-%{commit}.tar.gz
 
 Patch0:         0001-Disable-USB-2.0-USB-3.0-switch-by-default.patch
 
-Patch0010:      0010-txq-fix-memory-leak-in-push-skb.patch
-Patch0020:      0020-usb-fix-memory-leaks-on-write-failure.patch
-Patch0030:      0030-mac80211-fix-out-of-bounds-cam-write.patch
-Patch0040:      0040-rx-add-rx-descriptor-validation.patch
-Patch0050:      0050-fw-check-edcca-th-for-null.patch
-Patch0060:      0060-tx-report-long-timeout-for-non-pcie.patch
-Patch0100:      0100-usb-route-bmc-frames-high-queue-dtim.patch
-Patch0110:      0110-usb-bound-after-dtim-queue.patch
-Patch0120:      0120-usb-filter-after-dtim-frames.patch
-Patch0130:      0130-mac80211-widen-atim-window-ap.patch
-Patch0200:      0200-8822c-skip-rf-path-c-in-phy-status.patch
-Patch0210:      0210-8822b-skip-rf-path-c-in-phy-status.patch
-Patch0220:      0220-8822c-use-fsleep-for-dpk-delays.patch
-Patch0300:      0300-usb-quiet-mode-switch-transfer-errors.patch
-Patch0310:      0310-main-firmware-mac-address-fallback.patch
-Patch0320:      0320-debugfs-avoid-vzalloc-zero-rsvd-page.patch
 Patch0400:      0400-usb-download-rsvd-page-synchronously.patch
 Patch0410:      0410-8822b-relax-etsi-edcca-2g.patch
 Patch0420:      0420-usb-drop-rx-before-device-started.patch
